@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MONEY 4X TRADING</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#061a19;color:#183c39}
+header{background:linear-gradient(120deg,#064b43,#159c7d);color:white;padding:25px 18px;border-radius:0 0 25px 25px}
+.logo{font-size:25px;font-weight:900;letter-spacing:1px;color:#f6dc83}
+header p{margin-top:12px;color:#e1f5e9}
+nav{display:flex;gap:9px;overflow:auto;padding:15px}
+nav button{white-space:nowrap;border:0;border-radius:20px;padding:11px 17px;background:#174b43;color:white}
+nav button.active{background:#e3c76c;color:#183c39}
+section{padding:15px;display:none}
+section.active{display:block}
+h2{color:#e7d17f;margin:12px 0 18px}
+.card{background:#f1faf6;border:2px solid #b8e0d2;border-radius:22px;overflow:hidden;margin-bottom:22px;box-shadow:0 5px 18px #0005}
+.planhead{padding:23px;background:linear-gradient(110deg,#075b50,#45b69a);color:white}
+.planhead h3{font-size:29px;margin:8px 0}
+.planhead p{font-weight:bold}
+.planbody{padding:15px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{text-align:center;padding:13px 5px;background:white;border-radius:12px}
+.stat small{display:block;color:#728782;margin-bottom:8px}
+.stat b{font-size:17px}
+.note{background:#e4f4ed;padding:14px;border-radius:12px;margin-top:12px;font-size:13px;line-height:1.6}
+.btn{width:100%;padding:15px;border:0;border-radius:12px;background:linear-gradient(100deg,#075b50,#188b75);color:white;font-size:17px;font-weight:bold;margin-top:15px}
+input{width:100%;padding:14px;border:1px solid #b9d9ce;border-radius:10px;margin:9px 0;background:white}
+.panel{background:#f1faf6;padding:18px;border-radius:17px;margin:12px 0}
+.panel p{margin:10px 0;line-height:1.5}
+.amount{font-size:29px;font-weight:bold;color:#08745e}
+footer{text-align:center;padding:25px;color:#a8c6bb;font-size:12px}
+label{display:block;margin-top:12px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">💎 MONEY 4X TRADING</div>
+<p>Trade • Learn • Manage</p>
+<p>Your financial journey starts here.</p>
+</header>
+
+<nav>
+<button class="active" onclick="show('home',this)">Home</button>
+<button onclick="show('plans',this)">Plans</button>
+<button onclick="show('account',this)">Account</button>
+<button onclick="show('deposit',this)">Deposit</button>
+<button onclick="show('withdraw',this)">Withdraw</button>
+</nav>
+
+<section id="home" class="active">
+<h2>Welcome to MONEY 4X</h2>
+<div class="panel">
+<p>Account balance (demo)</p>
+<div class="amount">Rs. 0</div>
+<p>Demo account only. No real funds.</p>
+</div>
+<div class="panel">
+<h3>About our platform</h3>
+<p>Explore the plans, learn about trading risks and manage your demo account.</p>
+<button class="btn" onclick="show('plans',document.querySelectorAll('nav button')[1])">Explore Plans</button>
+</div>
+</section>
+
+<section id="plans">
+<h2>Choose Your Plan</h2>
+<div id="planlist"></div>
+</section>
+
+<section id="account">
+<h2>My Account</h2>
+<div class="panel">
+<h3>Create Account / Login (Demo)</h3>
+<label>Name</label>
+<input id="username" placeholder="Enter your name">
+<label>Email</label>
+<input id="email" type="email" placeholder="Enter email">
+<label>Password</label>
+<input id="password" type="password" placeholder="Enter password">
+<button class="btn" onclick="demoLogin()">Continue Demo</button>
+<p id="loginmsg"></p>
+</div>
+<div class="panel">
+<h3>My Dashboard</h3>
+<p>Selected plan: <b id="selected">None</b></p>
+<p>Demo balance: Rs. 0</p>
+<p>Transactions: No real transactions</p>
+</div>
+</section>
+
+<section id="deposit">
+<h2>Deposit (Demo Only)</h2>
+<div class="panel">
+<p>Deposit instructions and payment details will be added only after the required legal and secure payment setup.</p>
+<p><b>Payment status:</b> Not enabled</p>
+<label>Choose a sample amount</label>
+<input type="number" placeholder="Enter amount" disabled>
+<label>Upload sample image (local preview only)</label>
+<input type="file" accept="image/*" onchange="preview(this)">
+<img id="preview" style="width:100%;display:none;border-radius:12px;margin-top:10px">
+<p>No payment proof is sent or stored by this demo.</p>
+</div>
+</section>
+
+<section id="withdraw">
+<h2>Withdraw (Demo Only)</h2>
+<div class="panel">
+<p>Available demo balance: Rs. 0</p>
+<label>Withdrawal amount</label>
+<input type="number" placeholder="Enter amount">
+<label>Payment account</label>
+<input placeholder="Not enabled">
+<button class="btn" onclick="alert('Real withdrawals are not enabled in this demo.')">Submit Demo Request</button>
+</div>
+</section>
+
+<footer>
+MONEY 4X TRADING<br>
+Trading involves risk. Returns are not guaranteed.<br>
+Demo website • 2026
+</footer>
+
+<script>
+const plans=[
+{name:"PLAN 01",amount:330,icon:"🌱",color:"#188d75"},
+{name:"PLAN 02",amount:930,icon:"🚀",color:"#168b9c"},
+{name:"PLAN 03",amount:1930,icon:"📊",color:"#247c9a"},
+{name:"PLAN 04",amount:2930,icon:"💎",color:"#16836a"}
+];
+
+document.getElementById("planlist").innerHTML=plans.map((p,i)=>`
+<div class="card">
+<div class="planhead" style="background:linear-gradient(110deg,${p.color},#55b99a)">
+<div style="font-size:40px">${p.icon}</div>
+<p>Plan ${i+1}</p>
+<h3>${p.name}</h3>
+<p>${["Start Small","Grow Steady","Explore Trading","Advanced Plan"][i]}</p>
+</div>
+<div class="planbody">
+<div class="stats">
+<div class="stat"><small>Sample Amount</small><b>Rs. ${p.amount}</b></div>
+<div class="stat"><small>Duration</small><b>10 Days</b></div>
+<div class="stat"><small>Profit</small><b>Not Guaranteed</b></div>
+<div class="stat"><small>Return</small><b>Variable</b></div>
+</div>
+<div class="note">Illustrative demo plan. Trading can result in losses. No fixed or guaranteed return is promised.</div>
+<button class="btn" onclick="selectPlan(${i})">Explore Plan →</button>
+</div>
+</div>`).join("");
+
+function show(id,btn){
+document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+if(btn)btn.classList.add("active");
+}
+function selectPlan(i){
+document.getElementById("selected").innerText=plans[i].name;
+show("account",document.querySelectorAll("nav button")[2]);
+}
+function demoLogin(){
+let n=document.getElementById("username").value;
+if(!n){alert("Enter your name");return;}
+document.getElementById("loginmsg").innerText="Welcome "+n+"! This is a demo, no real account was created.";
+}
+function preview(input){
+if(input.files&&input.files[0]){
+let img=document.getElementById("preview");
+img.src=URL.createObjectURL(input.files[0]);
+img.style.display="block";
+}
+}
+</script>
+</body>
+</html>
